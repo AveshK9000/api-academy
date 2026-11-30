@@ -327,7 +327,7 @@ class _StoryLegend extends StatelessWidget {
  @override Widget build(BuildContext context)=>Row(mainAxisSize:MainAxisSize.min,children:[Container(width:8,height:8,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(label,style:const TextStyle(fontSize:10,color:Colors.white70))]);
 }
 class _RestaurantStoryPainter extends CustomPainter {
- final double t;const _RestaurantStoryPainter(this.t);
+ final double t;_RestaurantStoryPainter(this.t);
  double mix(double a,double b,double v)=>a+(b-a)*v;
  static const ink=Color(0xFF29233A),cream=Color(0xFFFFE8C7),teal=Color(0xFF78DCCB),gold=Color(0xFFFFC66D),violet=Color(0xFFB9A3FF);
  final Paint p=Paint()..isAntiAlias=true;
