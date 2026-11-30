@@ -148,18 +148,6 @@ class _LessonPageState extends State<LessonPage>{
   };
   return Card(child:ExpansionTile(leading:const Icon(Icons.support_agent,color:Color(0xFFD0BCFF)),title:const Text('Stuck? Step-by-step help'),subtitle:const Text('Hints, troubleshooting and common mistakes'),children:[Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('HINT',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:5),Text(hint),const SizedBox(height:12),const Text('IF YOU ARE STILL STUCK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:5),const Text('1. Explain the problem in one sentence.\n2. Identify input and expected output.\n3. Test the smallest example.\n4. Inspect status code and response body.\n5. Change one thing at a time.'),const SizedBox(height:12),const Text('COMMON MISTAKE',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:5),const Text('Do not trust a green success message alone. Verify the response data and permissions.')]))]));
  }
- Widget offlineVideo(String id){
-  final asset=switch(id){
-   'api'||'client'||'request'=>'assets/videos/api_basics.mp4',
-   'methods'||'status'||'headers'=>'assets/videos/http_methods.mp4',
-   'json'||'rest'||'pagination'=>'assets/videos/json_rest.mp4',
-   'auth'||'jwt'||'owasp'=>'assets/videos/auth_security.mp4',
-   'testing'||'validation'=>'assets/videos/api_testing.mp4',
-   _=>null
-  };
-  if(asset==null)return const SizedBox.shrink();
-  return Card(child:ListTile(leading:const Icon(Icons.play_circle_fill,color:Color(0xFFD0BCFF),size:30),title:const Text('Watch offline video lesson'),subtitle:const Text('Bundled in app • works without internet'),trailing:const Icon(Icons.chevron_right),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>OfflineVideoPage(asset:asset,title:'Offline lesson video')))));
- }
 
  Widget section(String title,String text,IconData icon)=>Card(margin:const EdgeInsets.only(bottom:12),child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Icon(icon,size:18,color:const Color(0xFFD0BCFF)),const SizedBox(width:8),Text(title,style:const TextStyle(fontSize:11,color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold))]),const SizedBox(height:9),Text(text,style:const TextStyle(height:1.5))])));
  Widget code(String title,String value){
