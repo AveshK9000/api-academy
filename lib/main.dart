@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 void main()=>runApp(const ApiAcademyApp());
 class ApiAcademyApp extends StatelessWidget{
@@ -102,7 +103,7 @@ class _AcademyHomeState extends State<AcademyHome>{
  Widget localVideoTile(String title,String asset)=>Card(child:ListTile(leading:const Icon(Icons.play_circle_fill,color:Color(0xFFD0BCFF)),title:Text(title),subtitle:const Text('Included in this app • offline playback'),trailing:const Icon(Icons.play_arrow),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>OfflineVideoPage(asset:asset,title:title)))));
  Widget home()=>ListView(padding:const EdgeInsets.all(18),children:[
  Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF49357F),Color(0xFF202B50)]),borderRadius:BorderRadius.circular(24)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('FROM ZERO TO API BUILDER',style:TextStyle(letterSpacing:1.2,fontSize:11,color:Color(0xFFD8CEFF))),const SizedBox(height:12),const Text('Your API journey',style:TextStyle(fontSize:28,fontWeight:FontWeight.w800)),const SizedBox(height:8),const Text('Learn how apps talk, build services, and test them like an engineer.',style:TextStyle(color:Colors.white70)),const SizedBox(height:18),ClipRRect(borderRadius:BorderRadius.circular(12),child:LinearProgressIndicator(value:done.length/total,minHeight:8)),const SizedBox(height:8),Text(done.length.toString()+' of '+total.toString()+' lessons completed')])),
- Card(child:ListTile(leading:const Icon(Icons.play_circle_fill),title:const Text('Continue where you left off'),subtitle:Text(resumeLesson.title+' • '+resumeLesson.subtitle),trailing:const Icon(Icons.arrow_forward),onTap:()=>open(resumeLesson))),const SizedBox(height:20),const Text('Choose your explanation style',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),const SizedBox(height:10),Row(children:[Expanded(child:modeCard('Caveman','Plain words, tiny steps, analogies.',Mode.caveman,Icons.face_6)),const SizedBox(width:10),Expanded(child:modeCard('Normal','Technical detail and trade-offs.',Mode.normal,Icons.school))]),const SizedBox(height:22),Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[const Text('Learning path',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('See all'))]),...units.take(4).map(unitTile),Card(child:ListTile(leading:const CircleAvatar(child:Icon(Icons.science)),title:const Text('Try a real API request'),subtitle:const Text('Build a request and inspect its response.'),trailing:const Icon(Icons.chevron_right),onTap:()=>setState(()=>tab=2))),const SizedBox(height:8),const Text('Study tip: read a lesson, run its example, then test a failure case.',style:TextStyle(color:Colors.white60)),const SizedBox(height:14),const Text('Video lessons',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),Card(child:ListTile(leading:const Icon(Icons.play_circle_fill,color:Color(0xFFD0BCFF)),title:const Text('Build a CRUD API with Node, Express and MongoDB'),subtitle:const Text('freeCodeCamp • guided project video'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse('https://www.youtube.com/watch?v=_7UQPve99r4'),mode:LaunchMode.externalApplication))),Card(child:ListTile(leading:const Icon(Icons.play_circle_fill,color:Color(0xFFD0BCFF)),title:const Text('Backend development with Node, Express and MongoDB'),subtitle:const Text('freeCodeCamp • beginner video course'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse('https://www.youtube.com/watch?v=KOutPbKc9UM'),mode:LaunchMode.externalApplication))),const SizedBox(height:18),const Text('Offline video classroom',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),localVideoTile('API basics','assets/videos/api_basics.mp4'),localVideoTile('HTTP methods','assets/videos/http_methods.mp4'),localVideoTile('JSON and REST','assets/videos/json_rest.mp4'),localVideoTile('Authentication and security','assets/videos/auth_security.mp4'),localVideoTile('API testing','assets/videos/api_testing.mp4')]);
+ Card(child:ListTile(leading:const Icon(Icons.play_circle_fill),title:const Text('Continue where you left off'),subtitle:Text(resumeLesson.title+' • '+resumeLesson.subtitle),trailing:const Icon(Icons.arrow_forward),onTap:()=>open(resumeLesson))),const SizedBox(height:20),const Text('Choose your explanation style',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),const SizedBox(height:10),Row(children:[Expanded(child:modeCard('Caveman','Plain words, tiny steps, analogies.',Mode.caveman,Icons.face_6)),const SizedBox(width:10),Expanded(child:modeCard('Normal','Technical detail and trade-offs.',Mode.normal,Icons.school))]),const SizedBox(height:22),Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[const Text('Learning path',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('See all'))]),...units.take(4).map(unitTile),Card(child:ListTile(leading:const CircleAvatar(child:Icon(Icons.science)),title:const Text('Try a real API request'),subtitle:const Text('Build a request and inspect its response.'),trailing:const Icon(Icons.chevron_right),onTap:()=>setState(()=>tab=2))),const SizedBox(height:8),const Text('Study tip: read a lesson, run its example, then test a failure case.',style:TextStyle(color:Colors.white60)),const SizedBox(height:14),const Text('Video lessons',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),Card(child:ListTile(leading:const Icon(Icons.play_circle_fill,color:Color(0xFFD0BCFF)),title:const Text('Build a CRUD API with Node, Express and MongoDB'),subtitle:const Text('freeCodeCamp • guided project video'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse('https://www.youtube.com/watch?v=_7UQPve99r4'),mode:LaunchMode.externalApplication))),Card(child:ListTile(leading:const Icon(Icons.play_circle_fill,color:Color(0xFFD0BCFF)),title:const Text('Backend development with Node, Express and MongoDB'),subtitle:const Text('freeCodeCamp • beginner video course'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse('https://www.youtube.com/watch?v=KOutPbKc9UM'),mode:LaunchMode.externalApplication))),const SizedBox(height:18),const Text('Meet your teacher',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),const Card(child:ListTile(leading:Text('🧔🏻',style:TextStyle(fontSize:32)),title:Text('Caveman — your friendly API guide'),subtitle:Text('Animated explanations with bundled voice narration in Caveman mode. Start with the first lessons.')))]);
  Widget modeCard(String title,String desc,Mode value,IconData icon){final active=mode==value;return InkWell(onTap:(){setState(()=>mode=value);persist();},borderRadius:BorderRadius.circular(18),child:Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:active?const Color(0xFF342C50):const Color(0xFF1B1B27),borderRadius:BorderRadius.circular(18),border:Border.all(color:active?const Color(0xFFB69CFF):const Color(0xFF30303E))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon),const SizedBox(height:8),Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),const SizedBox(height:4),Text(desc,style:const TextStyle(fontSize:11,color:Colors.white60)),if(active)const Text('SELECTED',style:TextStyle(fontSize:10,color:Color(0xFFD0BCFF)))])));}
  Widget unitTile(Unit u)=>Card(child:ListTile(leading:CircleAvatar(child:Icon(u.icon)),title:Text(u.title),subtitle:Text(u.lessons.length.toString()+' lessons • '+u.lessons.where((l)=>done.contains(l.id)).length.toString()+' completed'),trailing:const Icon(Icons.chevron_right),onTap:()=>setState(()=>tab=1)));
  Widget course(){final q=search.toLowerCase().trim();final list=units.map((u)=>Unit(u.title,u.desc,u.icon,u.lessons.where((l)=>q.isEmpty||l.title.toLowerCase().contains(q)||u.title.toLowerCase().contains(q)||l.subtitle.toLowerCase().contains(q)).toList())).where((u)=>u.lessons.isNotEmpty).toList();return ListView(padding:const EdgeInsets.all(18),children:[const Text('The curriculum',style:TextStyle(fontSize:26,fontWeight:FontWeight.w800)),const SizedBox(height:6),const Text('Follow the path or jump to a topic.',style:TextStyle(color:Colors.white60)),const SizedBox(height:14),TextField(decoration:const InputDecoration(prefixIcon:Icon(Icons.search),hintText:'Search lessons',filled:true,border:OutlineInputBorder()),onChanged:(v)=>setState(()=>search=v)),const SizedBox(height:12),...list.map((u)=>ExpansionTile(initiallyExpanded:q.isNotEmpty,leading:CircleAvatar(child:Icon(u.icon)),title:Text(u.title),subtitle:Text(u.lessons.where((l)=>done.contains(l.id)).length.toString()+'/'+u.lessons.length.toString()+' complete • '+u.desc),children:u.lessons.map((l)=>ListTile(contentPadding:const EdgeInsets.only(left:70),leading:Icon(done.contains(l.id)?Icons.check_circle:Icons.play_circle_outline),title:Text(l.title),subtitle:Text(l.subtitle),onTap:()=>open(l))).toList()))]);}
@@ -116,7 +117,7 @@ class LessonPage extends StatefulWidget{
 }
 class _LessonPageState extends State<LessonPage>{
  late Mode mode=widget.mode;late bool completed=widget.completed,bookmarked=widget.bookmarked;String? selected;bool checked=false;
- @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),SegmentedButton<Mode>(segments:const[ButtonSegment(value:Mode.caveman,label:Text('Caveman'),icon:Icon(Icons.face_6)),ButtonSegment(value:Mode.normal,label:Text('Normal'),icon:Icon(Icons.school))],selected:{mode},onSelectionChanged:(s){setState(()=>mode=s.first);widget.onMode(mode);}),section('THE IDEA',mode==Mode.caveman?l.simple:l.technical,Icons.lightbulb_outline),section('WHY IT MATTERS',l.why,Icons.flag_outlined),offlineVideo(l.id),helpPanel(l),code('JavaScript',l.js),code('Python',l.py),section('TRY IT YOURSELF',l.task,Icons.edit_note),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Text((selected==l.answer?'Correct! ':'Not quite. ')+l.explain,style:TextStyle(color:selected==l.answer?Colors.greenAccent:Colors.orangeAccent))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
+ @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),SegmentedButton<Mode>(segments:const[ButtonSegment(value:Mode.caveman,label:Text('Caveman'),icon:Icon(Icons.face_6)),ButtonSegment(value:Mode.normal,label:Text('Normal'),icon:Icon(Icons.school))],selected:{mode},onSelectionChanged:(s){setState(()=>mode=s.first);widget.onMode(mode);}),if(mode==Mode.caveman) CavemanTeacher(lessonId:l.id),section('THE IDEA',mode==Mode.caveman?l.simple:l.technical,Icons.lightbulb_outline),section('WHY IT MATTERS',l.why,Icons.flag_outlined),helpPanel(l),code('JavaScript',l.js),code('Python',l.py),section('TRY IT YOURSELF',l.task,Icons.edit_note),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Text((selected==l.answer?'Correct! ':'Not quite. ')+l.explain,style:TextStyle(color:selected==l.answer?Colors.greenAccent:Colors.orangeAccent))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
 
  Widget helpPanel(Lesson l){
   final hint=switch(l.id){
@@ -170,6 +171,111 @@ class _LessonPageState extends State<LessonPage>{
    SelectableText(value,style:const TextStyle(fontFamily:'monospace',fontSize:12.5,height:1.5,color:Color(0xFFE0D7FF)))
   ])));
  }
+}
+
+
+class CavemanTeacher extends StatefulWidget {
+  final String lessonId;
+  const CavemanTeacher({super.key, required this.lessonId});
+  @override State<CavemanTeacher> createState() => _CavemanTeacherState();
+}
+
+class _CavemanTeacherState extends State<CavemanTeacher> {
+  final AudioPlayer _player = AudioPlayer();
+  bool _speaking = false;
+  bool _loading = false;
+  String? _error;
+
+  static const Map<String, String> _scripts = {
+    'api': "Hey, welcome! I'm Caveman. Let's make APIs easy. Imagine you are at a restaurant. You are hungry, but you cannot walk into the kitchen and shout at the chef. You tell the waiter what you want. The waiter carries your request to the kitchen, then brings the food back. An API is like that waiter. Your app asks for something, the API carries the request, and the other program sends an answer. Your app is the customer. The server is the kitchen. The API is the waiter. That's the big idea!",
+    'client': "Okay, meet the two main characters. The client is the one asking. Your phone app is usually the client. The server is the one answering. Think of ordering food. You are the client. The restaurant is the server. You place an order, the restaurant prepares it, and sends an answer back. Remember: client asks first, server responds.",
+    'methods': "Let's use a shop. GET means, show me the toy. POST means, add a new toy to the shop. PUT means, replace the whole toy description. PATCH means, change just one part, like its colour. DELETE means, remove the toy. Five actions, five useful verbs. Don't memorise blindly. Ask yourself: am I reading, creating, replacing, changing a piece, or deleting?",
+    'json': "JSON is just a tidy way to pack information so computers can understand it. Imagine a lunch box with labelled compartments. One space says name, another says price, another says available. Curly braces hold one labelled thing. Square brackets hold a list of things. A product could have a name, a price, and a list of colours. That's JSON: organised information in a predictable shape.",
+    'auth': "Imagine a building with a security guard. Authentication is the guard asking, who are you? You show your ID. Authorization is the guard asking, are you allowed into this room? Having an ID does not mean you can enter every room. APIs work the same way. First identify the user, then check what that user is allowed to do. And never trust an ID just because the app sent it.",
+    'testing': "Caveman testing time! Imagine a vending machine. First, put in the right money and choose a snack. That's the happy path. Then try too little money. Try pressing a button that does not exist. Try choosing the last snack when the machine is empty. Good API testing checks normal use, wrong input, missing things, edge cases, and permissions. A green success code is not enough. Check that the answer is actually correct!"
+  };
+
+  String get _script => _scripts[widget.lessonId] ?? "Hey, I'm Caveman! Let's break this idea into small pieces. Start with the simple explanation below, then try the example. No need to memorise everything at once. Understand what goes in, what happens, and what comes out.";
+
+  @override void initState() {
+    super.initState();
+    _player.onPlayerStateChanged.listen((state) {
+      if (mounted) setState(() => _speaking = state == PlayerState.playing);
+    });
+  }
+
+  Future<void> _play() async {
+    if (_loading) return;
+    if (_speaking) {
+      await _player.pause();
+      return;
+    }
+    setState(() { _loading = true; _error = null; });
+    try {
+      await _player.stop();
+      await _player.play(AssetSource('voices/\${widget.lessonId}.mp3'));
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Voice narration is not bundled for this lesson yet.');
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  @override Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF29213F), Color(0xFF171C30)]),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          AnimatedScale(
+            scale: _speaking ? 1.08 : 1,
+            duration: const Duration(milliseconds: 260),
+            child: Container(
+              width: 82, height: 82,
+              decoration: BoxDecoration(color: const Color(0xFF514071), borderRadius: BorderRadius.circular(26), border: Border.all(color: const Color(0xFFD0BCFF), width: 2)),
+              alignment: Alignment.center,
+              child: Text(_speaking ? '🗣️' : '🧔🏻‍♂️', style: const TextStyle(fontSize: 48)),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('CAVEMAN', style: TextStyle(color: Color(0xFFD0BCFF), fontWeight: FontWeight.w900, letterSpacing: 1.4)),
+            const SizedBox(height: 4),
+            Text(_speaking ? 'Explaining it to you…' : 'Your friendly API teacher', style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            const Text('Simple logic • everyday analogies', style: TextStyle(fontSize: 11, color: Colors.white60)),
+          ])),
+        ]),
+        const SizedBox(height: 14),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: const Color(0xFF11111B), borderRadius: BorderRadius.circular(16)),
+          child: Text(_script, style: const TextStyle(height: 1.5)),
+        ),
+        const SizedBox(height: 12),
+        Row(children: [
+          FilledButton.icon(
+            onPressed: _loading ? null : _play,
+            icon: _loading ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : Icon(_speaking ? Icons.pause : Icons.volume_up),
+            label: Text(_loading ? 'Loading voice…' : _speaking ? 'Pause Caveman' : 'Listen to Caveman'),
+          ),
+          const SizedBox(width: 8),
+          IconButton(tooltip: 'Replay narration', onPressed: _loading ? null : () async { await _player.stop(); await _play(); }, icon: const Icon(Icons.replay)),
+        ]),
+        if (_error != null) Text(_error!, style: const TextStyle(color: Colors.orangeAccent, fontSize: 12)),
+        const Text('Voice is included in the app and plays offline.', style: TextStyle(color: Colors.white54, fontSize: 11)),
+      ]),
+    ),
+  );
 }
 
 class LabPage extends StatefulWidget{const LabPage({super.key});@override State<LabPage> createState()=>_LabPageState();}
