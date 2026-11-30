@@ -164,7 +164,7 @@ class _LessonPageState extends State<LessonPage>{
        Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:44),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let’s learn from it.',style:const TextStyle(fontWeight:FontWeight.bold)))]),
        const SizedBox(height:8),Text(selected==l.answer?l.explain:'The correct answer is: ${l.answer}. ${l.explain}'),
        if(selected!=l.answer)TextButton(onPressed:()=>setState((){selected=null;checked=false;}),child:const Text('Try again')),
-      ]),
+      ])),
      ]))),
      const SizedBox(height:16),
      FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Lesson completed':'Complete lesson')),
