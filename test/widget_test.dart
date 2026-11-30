@@ -11,7 +11,7 @@ void main() {
 
     expect(find.text('API Academy'), findsWidgets);
     expect(find.text('Your API journey'), findsOneWidget);
-    expect(find.text('Caveman'), findsOneWidget);
-    expect(find.text('Normal'), findsOneWidget);
+    expect(find.text('Learn with Byte'), findsOneWidget);
+    expect(find.text('Byte — your learning buddy'), findsOneWidget);
   });
 }
