@@ -22,7 +22,7 @@ Path("android/key.properties").write_text(
     f"storePassword={store_password}\n"
     f"keyPassword={key_password}\n"
     f"keyAlias={key_alias}\n"
-    f"storeFile=app/api-academy-release.jks\n",
+    f"storeFile=api-academy-release.jks\n",
     encoding="utf-8",
 )
 
