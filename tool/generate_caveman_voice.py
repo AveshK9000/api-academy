@@ -7,7 +7,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # A warm, friendly English neural voice. These MP3s are bundled in the APK;
 # the app does not call a speech service during playback.
-VOICE = "en-US-AnaNeural"
+VOICE = "en-US-AndrewNeural"
 RATE = "-5%"
 VOLUME = "+0%"
 
