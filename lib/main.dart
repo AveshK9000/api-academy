@@ -116,7 +116,7 @@ class LessonPage extends StatefulWidget{
 }
 class _LessonPageState extends State<LessonPage>{
  late Mode mode=widget.mode;late bool completed=widget.completed,bookmarked=widget.bookmarked;String? selected;bool checked=false;
- @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),const SizedBox(height:4),if(mode==Mode.caveman && const ['api','client','methods','json','auth','testing'].contains(l.id)) ByteTeacher(lessonId:l.id),section('THE SIMPLE IDEA',l.simple,Icons.lightbulb_outline),if(l.id=='api') const RestaurantStoryAnimation() else ByteVisual(lessonId:l.id),section('WHY THIS MATTERS',l.why,Icons.flag_outlined),section('TRY IT',l.task,Icons.edit_note),ExpansionTile(title:const Text('Explore more'),subtitle:const Text('Technical explanation and code examples'),children:[Padding(padding:const EdgeInsets.all(12),child:Column(children:[section('UNDER THE HOOD',l.technical,Icons.school),code('JavaScript',l.js),code('Python',l.py)]))]),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Container(width:double.infinity,margin:const EdgeInsets.only(top:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:(selected==l.answer?Colors.green:Colors.deepOrange).withOpacity(.12),borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:48),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let Byte show you.',style:const TextStyle(fontWeight:FontWeight.bold)))]),const SizedBox(height:8),Text(selected==l.answer?l.explain:'You chose: $selected. The correct answer is: ${l.answer}. ${l.explain}'),if(selected!=l.answer)TextButton.icon(onPressed:()=>setState(() { selected=null; checked=false; }),icon:const Icon(Icons.refresh),label:const Text('Try again'))]))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
+ @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),const SizedBox(height:4),if(mode==Mode.caveman && const ['api','client','methods','json','auth','testing'].contains(l.id)) ByteTeacher(lessonId:l.id),section('THE SIMPLE IDEA',l.simple,Icons.lightbulb_outline),AnimatedLessonScene(lessonId:l.id, title:l.title),section('WHY THIS MATTERS',l.why,Icons.flag_outlined),section('TRY IT',l.task,Icons.edit_note),ExpansionTile(title:const Text('Explore more'),subtitle:const Text('Technical explanation and code examples'),children:[Padding(padding:const EdgeInsets.all(12),child:Column(children:[section('UNDER THE HOOD',l.technical,Icons.school),code('JavaScript',l.js),code('Python',l.py)]))]),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Container(width:double.infinity,margin:const EdgeInsets.only(top:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:(selected==l.answer?Colors.green:Colors.deepOrange).withOpacity(.12),borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:48),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let Byte show you.',style:const TextStyle(fontWeight:FontWeight.bold)))]),const SizedBox(height:8),Text(selected==l.answer?l.explain:'You chose: $selected. The correct answer is: ${l.answer}. ${l.explain}'),if(selected!=l.answer)TextButton.icon(onPressed:()=>setState(() { selected=null; checked=false; }),icon:const Icon(Icons.refresh),label:const Text('Try again'))]))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
 
  Widget helpPanel(Lesson l){
   final hint=switch(l.id){
@@ -410,6 +410,116 @@ class _RestaurantStoryPainter extends CustomPainter {
    canvas.restore();
  }
  @override bool shouldRepaint(covariant _RestaurantStoryPainter old)=>old.t!=t;
+}
+
+
+class AnimatedLessonScene extends StatefulWidget {
+ final String lessonId,title;
+ const AnimatedLessonScene({super.key,required this.lessonId,required this.title});
+ @override State<AnimatedLessonScene> createState()=>_AnimatedLessonSceneState();
+}
+class _AnimatedLessonSceneState extends State<AnimatedLessonScene> with SingleTickerProviderStateMixin {
+ late final AnimationController _controller=AnimationController(vsync:this,duration:const Duration(seconds:9))..repeat();
+ @override void dispose(){_controller.dispose();super.dispose();}
+ @override Widget build(BuildContext context){
+  if(widget.lessonId=='api') return const RestaurantStoryAnimation();
+  final story=_lessonStories[widget.lessonId]??const _LessonStory('INPUT','WORK','RESULT','A tiny idea becomes a useful answer','A tiny idea becomes a useful answer.');
+  return Card(clipBehavior:Clip.antiAlias,child:Padding(padding:const EdgeInsets.fromLTRB(12,14,12,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   Row(children:[const Icon(Icons.auto_awesome,color:Color(0xFFFFD166),size:17),const SizedBox(width:7),Expanded(child:Text('BYTE’S STORY • \${widget.title.toUpperCase()}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:10,letterSpacing:1,fontWeight:FontWeight.w900,color:Color(0xFFD0BCFF))))]),
+   const SizedBox(height:4),Text(story.caption,style:const TextStyle(fontSize:13,color:Colors.white70)),
+   const SizedBox(height:10),
+   AnimatedBuilder(animation:_controller,builder:(context,_)=>CustomPaint(size:const Size(double.infinity,220),painter:_LessonStoryPainter(_controller.value,story))),
+   const SizedBox(height:8),
+   Text(story.takeaway,style:const TextStyle(height:1.4,fontWeight:FontWeight.w600)),
+  ])));
+ }
+}
+class _LessonStory {
+ final String a,b,c,caption,takeaway;
+ const _LessonStory(this.a,this.b,this.c,this.caption,this.takeaway);
+}
+const Map<String,_LessonStory> _lessonStories={
+ 'client':_LessonStory('YOUR PHONE','REQUEST','SERVER','Meet the two sides of a conversation','The client asks first. The server sends a response back.'),
+ 'request':_LessonStory('METHOD + URL','HEADERS','BODY','Byte builds a request, piece by piece','A request tells the server where to go, what to do, and what details to use.'),
+ 'methods':_LessonStory('GET • READ','POST • ADD','DELETE • REMOVE','Choose the right action for the job','The method tells the server what action you want.'),
+ 'status':_LessonStory('YOUR ASK','SERVER REPLY','STATUS CODE','Every answer comes with a little number','The status code gives the result: success, redirect, client issue, or server issue.'),
+ 'headers':_LessonStory('CONTENT TYPE','ACCEPT','AUTH TOKEN','Byte sticks labels on the package','Headers carry extra information about a request or response.'),
+ 'json':_LessonStory('OBJECT {}','VALUES','ARRAY []','Byte sorts data into neat little boxes','JSON uses objects and arrays to organise data in a format apps can exchange.'),
+ 'rest':_LessonStory('RESOURCE','URL','METHOD','A tidy shelf for things in your app','REST-style APIs name resources in URLs and use HTTP methods for actions.'),
+ 'pagination':_LessonStory('BIG LIST','PAGE 1','NEXT PAGE','A huge list gets split into little bites','Pagination sends manageable chunks instead of one giant response.'),
+ 'fetch':_LessonStory('SEND FETCH','CHECK OK?','READ JSON','Byte checks the parcel before opening it','Fetch needs you to check the HTTP status before trusting the response.'),
+ 'express':_LessonStory('REQUEST','MIDDLEWARE','ROUTE','A request walks through helpful stations','Express middleware can inspect or change a request before the route answers.'),
+ 'requests':_LessonStory('PYTHON','HTTP ASK','JSON ANSWER','Python sends a question and waits safely','Use timeouts, check the status, and then read the returned data.'),
+ 'fastapi':_LessonStory('TYPE HINT','VALIDATE','API ROUTE','Byte checks the shape before letting data in','FastAPI uses type hints and models to validate incoming data.'),
+ 'mongo':_LessonStory('DATABASE','COLLECTION','DOCUMENT','A cupboard full of organised cards','MongoDB stores documents inside collections.'),
+ 'indexes':_LessonStory('SEARCH','INDEX','FOUND FAST','Byte uses the book index instead of checking every page','Indexes speed up matching queries, but need storage and write work.'),
+ 'validation':_LessonStory('INPUT','RULE CHECK','SAFE DATA','Byte checks the ingredients before cooking','Validation checks types, required fields, ranges, and business rules.'),
+ 'testing':_LessonStory('GOOD CASE','BAD CASE','EDGE CASE','Byte tries more than the happy path','Test success, failure, permissions, and boundary values.'),
+ 'auth':_LessonStory('WHO ARE YOU?','CHECK ID','ALLOW?','First prove who you are, then check what you can do','Authentication identifies the caller; authorization checks permissions.'),
+ 'jwt':_LessonStory('CLAIMS','SIGNATURE','VERIFY','Byte checks the seal before trusting the note','A JWT signature protects integrity; the server must still validate its claims.'),
+ 'owasp':_LessonStory('USER A','CHANGE ID','ACCESS CHECK','Byte tests whether a locked door is really locked','The server must check access to each object, not trust an ID from the client.'),
+ 'cors':_LessonStory('WEB PAGE','BROWSER GATE','API','A browser checks which doors a page may use','CORS is a browser-enforced sharing rule, not an authentication system.'),
+ 'openapi':_LessonStory('ENDPOINT','SCHEMA','DOCS','Byte draws a map before the journey','OpenAPI describes endpoints, inputs, outputs, and data shapes.'),
+ 'performance':_LessonStory('MEASURE','FIND BOTTLENECK','IMPROVE','Byte finds the slow step before fixing it','Measure first, then improve the part that is actually slow.'),
+ 'webhooks':_LessonStory('EVENT','WEBHOOK','YOUR APP','A little doorbell rings when something happens','Webhook receivers should verify signatures and safely handle repeated events.'),
+ 'deploy':_LessonStory('BUILD','SHIP','HEALTH CHECK','Byte sends the app out into the world','A deployment needs configuration, secrets, health checks, monitoring, and rollback.'),
+ 'capstone':_LessonStory('PLAN','BUILD API','TEST & SHIP','Put all the pieces together','A real API project connects design, implementation, testing, and delivery.'),
+ 'dns-tls':_LessonStory('DOMAIN','DNS LOOKUP','TLS LOCK','Byte finds the right house and checks the lock','DNS finds the server; TLS protects the connection in transit.'),
+ 'cookies-sessions':_LessonStory('BROWSER','COOKIE','SESSION','A tiny ticket helps remember your visit','Cookies travel with browser requests; sessions keep state on the server.'),
+ 'graphql':_LessonStory('ASK FIELDS','GRAPHQL','JUST DATA','Byte asks for exactly the fields needed','GraphQL lets clients request a shaped selection of data.'),
+ 'grpc':_LessonStory('CLIENT','PROTO MESSAGE','SERVICE','Two services talk with a shared message plan','gRPC uses service definitions and structured messages for remote calls.'),
+ 'sql-relations':_LessonStory('CUSTOMER','ORDER','LINKED ROWS','Byte connects records without losing the relationships','Relational databases connect tables using keys and constraints.'),
+ 'transactions':_LessonStory('STEP ONE','STEP TWO','ALL OR NONE','Byte makes sure the whole deal succeeds together','A transaction groups changes so they commit together or roll back.'),
+ 'middleware-architecture':_LessonStory('INCOMING','MIDDLE LAYERS','HANDLER','A request passes through a team of helpers','Middleware separates shared concerns from the route’s main job.'),
+ 'files-upload':_LessonStory('CHOOSE FILE','UPLOAD','STORE SAFELY','Byte packs a file and sends it carefully','Validate file size and type, control access, and store uploads safely.'),
+ 'versioning-compatibility':_LessonStory('V1 CLIENT','API VERSION','V2 READY','Byte upgrades the road without stranding old cars','Version changes should preserve compatibility or provide a clear migration path.'),
+ 'retries-idempotency':_LessonStory('REQUEST','RETRY?','ONE RESULT','Byte avoids accidentally ordering dinner twice','Retries need limits and idempotency to prevent duplicate side effects.'),
+ 'observability':_LessonStory('LOGS','METRICS','TRACES','Byte follows clues to find what went wrong','Logs, metrics, and traces reveal different parts of system behaviour.'),
+ 'load-testing':_LessonStory('ONE USER','MANY USERS','WATCH LOAD','Byte checks how the system behaves in a crowd','Load tests reveal capacity limits, latency, and failure points.'),
+ 'queues-background-jobs':_LessonStory('NEW TASK','QUEUE','WORKER','Byte puts slow work in a waiting line','A queue lets background workers process tasks outside the request path.'),
+ 'api-qa-checklist':_LessonStory('CHECK INPUT','CHECK RULES','CHECK RESULT','Byte runs the final inspection','A QA checklist verifies behaviour, errors, security, and reliability before release.'),
+};
+class _LessonStoryPainter extends CustomPainter {
+ final double t;final _LessonStory story;const _LessonStoryPainter(this.t,this.story);
+ static const ink=Color(0xFF29233A),cream=Color(0xFFFFE8C7),teal=Color(0xFF78DCCB),gold=Color(0xFFFFC66D),violet=Color(0xFFB9A3FF);
+ final Paint p=Paint()..isAntiAlias=true;
+ void rr(Canvas c,Rect r,double rad,Color color){p..color=color..style=PaintingStyle.fill;c.drawRRect(RRect.fromRectAndRadius(r,Radius.circular(rad)),p);}
+ void circle(Canvas c,Offset o,double r,Color color){p..color=color..style=PaintingStyle.fill;c.drawCircle(o,r,p);}
+ void line(Canvas c,Offset a,Offset b,Color color,double w){p..color=color..style=PaintingStyle.stroke..strokeWidth=w..strokeCap=StrokeCap.round;c.drawLine(a,b,p);p.style=PaintingStyle.fill;}
+ void text(Canvas c,String s,Offset at,double size,Color color,{bool bold=false,double max=100}){final tp=TextPainter(text:TextSpan(text:s,style:TextStyle(fontSize:size,color:color,fontWeight:bold?FontWeight.w900:FontWeight.w600)),textDirection:TextDirection.ltr)..layout(maxWidth:max);tp.paint(c,at);}
+ @override void paint(Canvas canvas,Size size){
+  final sx=size.width/360,sy=size.height/220;canvas.save();canvas.scale(sx,sy);
+  rr(canvas,const Rect.fromLTWH(0,0,360,220),16,Color(0xFF211E31));
+  circle(canvas,const Offset(42,38),27,Color(0xFF443A59));circle(canvas,const Offset(322,34),34,Color(0xFF39314E));
+  rr(canvas,const Rect.fromLTWH(12,139,336,64),13,Color(0xFF342D48));
+  circle(canvas,const Offset(43,128),23,Color(0xFFB97852));rr(canvas,const Rect.fromLTWH(19,147,48,43),14,teal);
+  circle(canvas,const Offset(35,126),2.5,ink);circle(canvas,const Offset(51,126),2.5,ink);
+  p..color=ink..style=PaintingStyle.stroke..strokeWidth=2;canvas.drawArc(const Rect.fromLTWH(35,132,16,9),0,pi,p);p.style=PaintingStyle.fill;
+  circle(canvas,const Offset(27,103),8,Color(0xFF49302A));circle(canvas,const Offset(39,98),11,Color(0xFF49302A));circle(canvas,const Offset(52,103),8,Color(0xFF49302A));
+  text(canvas,'BYTE',24,176,8,ink,bold:true);
+  final labels=[story.a,story.b,story.c];final colors=[teal,gold,violet];final centers=[Offset(116,83),Offset(226,83),Offset(314,83)];
+  for(int i=0;i<3;i++){
+   final active=((t*3).floor()%3)==i;
+   if(active)circle(canvas,centers[i],38,colors[i].withOpacity(.13));
+   rr(canvas,Rect.fromCenter(center:centers[i],width:i==2?78:88,height:65),12,Color(0xFF51476A));
+   rr(canvas,Rect.fromLTWH(centers[i].dx-(i==2?27:32),centers[i].dy-19,i==2?54:64,37),8,colors[i].withOpacity(.2));
+   if(i==0){rr(canvas,Rect.fromCenter(center:centers[i],width:27,height:22),5,cream);line(canvas,Offset(centers[i].dx-7,centers[i].dy-5),Offset(centers[i].dx+7,centers[i].dy-5),ink,2);line(canvas,Offset(centers[i].dx-7,centers[i].dy+2),Offset(centers[i].dx+5,centers[i].dy+2),ink,2);}
+   if(i==1){circle(canvas,centers[i],13,cream);circle(canvas,centers[i],7,gold);circle(canvas,Offset(centers[i].dx+18,centers[i].dy-14),5,teal);}
+   if(i==2){rr(canvas,Rect.fromCenter(center:centers[i],width:28,height:24),6,cream);circle(canvas,Offset(centers[i].dx-6,centers[i].dy-2),2,ink);circle(canvas,Offset(centers[i].dx+6,centers[i].dy-2),2,ink);line(canvas,Offset(centers[i].dx-6,centers[i].dy+6),Offset(centers[i].dx+6,centers[i].dy+6),ink,2);}
+   text(canvas,labels[i],centers[i].dx-(i==2?35:42),122,8,Colors.white,bold:true,max:84);
+   if(i<2){line(canvas,Offset(centers[i].dx+45,83),Offset(centers[i+1].dx-45,83),Color(0xFF8B7AA8),3);circle(canvas,Offset(centers[i].dx+55,83),3,cream);}
+  }
+  final phase=(t*3)%3;final segment=phase.floor();final local=phase-segment;
+  final x=segment==0?116+(226-116)*local:226+(314-226)*local;
+  final y=83-sin(local*pi)*19;
+  circle(canvas,Offset(x,y),13,Colors.white.withOpacity(.12));circle(canvas,Offset(x,y),7,cream);circle(canvas,Offset(x-2,y-2),2,teal);
+  rr(canvas,const Rect.fromLTWH(86,157,252,22),10,Color(0xFF252135));
+  final stage=segment==0?'1  \${story.a}':segment==1?'2  \${story.b}':'3  \${story.c}';
+  text(canvas,stage,const Offset(101,163),9,Colors.white,bold:true,max:230);
+  rr(canvas,Rect.fromLTWH(88,188,248*(t%1),4),2,teal);
+  canvas.restore();
+ }
+ @override bool shouldRepaint(covariant _LessonStoryPainter old)=>old.t!=t||old.story!=story;
 }
 
 class ByteVisual extends StatelessWidget {
