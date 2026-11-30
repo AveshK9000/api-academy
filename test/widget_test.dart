@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:api_academy/main.dart';
 
 void main() {
   testWidgets('shows API Academy home and learning paths', (tester) async {
+    SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const ApiAcademyApp());
     await tester.pumpAndSettle();
 
