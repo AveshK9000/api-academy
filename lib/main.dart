@@ -82,6 +82,7 @@ const units=<Unit>[
  Lesson('api-qa-checklist','API QA master checklist','Test the whole contract, not only the happy path','Think like a tester: send good and bad data, try wrong permissions, repeat requests, and check what changed.','A mature API test strategy includes schema, functional, boundary, authorization, injection, rate-limit, concurrency, resilience, compatibility, and observability checks.','This bridges API learning and professional QA.','// Assert status, headers, schema, data, and side effects','// Include negative, boundary, auth and regression cases','Create a 12-case test matrix for POST /orders.','What is a critical authorization test?',['Try accessing another user’s object','Only test the homepage','Check button color','Skip invalid IDs'],'Try accessing another user’s object','Object-level authorization failures are a major API risk.','OWASP API Top 10','https://owasp.org/API-Security/editions/2023/en/0x11-t10/')
  ])
 
+];
 
 class AcademyHome extends StatefulWidget{const AcademyHome({super.key});@override State<AcademyHome> createState()=>_AcademyHomeState();}
 class _AcademyHomeState extends State<AcademyHome>{
