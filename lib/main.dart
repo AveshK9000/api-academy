@@ -162,7 +162,13 @@ class _LessonPageState extends State<LessonPage>{
  }
 
  Widget section(String title,String text,IconData icon)=>Card(margin:const EdgeInsets.only(bottom:12),child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Icon(icon,size:18,color:const Color(0xFFD0BCFF)),const SizedBox(width:8),Text(title,style:const TextStyle(fontSize:11,color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold))]),const SizedBox(height:9),Text(text,style:const TextStyle(height:1.5))])));
- Widget code(String title,String value)=>Card(margin:const EdgeInsets.only(bottom:12),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),const SizedBox(height:8),SelectableText(value,style:const TextStyle(fontFamily:'monospace',fontSize:12.5,height:1.5,color:Color(0xFFE0D7FF)))])));
+ Widget code(String title,String value){
+  return Card(margin:const EdgeInsets.only(bottom:12),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),
+   const SizedBox(height:8),
+   SelectableText(value,style:const TextStyle(fontFamily:'monospace',fontSize:12.5,height:1.5,color:Color(0xFFE0D7FF)))
+  ])));
+ }
 }
 
 class LabPage extends StatefulWidget{const LabPage({super.key});@override State<LabPage> createState()=>_LabPageState();}
