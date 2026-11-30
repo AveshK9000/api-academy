@@ -335,7 +335,7 @@ class _RestaurantStoryPainter extends CustomPainter {
  void rr(Canvas c,Rect r,double radius,Color color){p..color=color..style=PaintingStyle.fill;c.drawRRect(RRect.fromRectAndRadius(r,Radius.circular(radius)),p);}
  void circle(Canvas c,double x,double y,double r,Color color){p..color=color..style=PaintingStyle.fill;c.drawCircle(Offset(x,y),r,p);}
  void line(Canvas c,Offset a,Offset b,Color color,double width){p..color=color..style=PaintingStyle.stroke..strokeWidth=width..strokeCap=StrokeCap.round;c.drawLine(a,b,p);p.style=PaintingStyle.fill;}
- void txt(Canvas c,String s,double x,double y,double size,Color color,{bool bold=false}){final tp=TextPainter(text:TextSpan(text:s,style:TextStyle(color:color,fontSize:size,fontWeight:bold?FontWeight.w800:FontWeight.w600)),textDirection=TextDirection.ltr)..layout(maxWidth:120);tp.paint(c,Offset(x,y));}
+ void txt(Canvas c,String s,double x,double y,double size,Color color,{bool bold=false}){final tp=TextPainter(text:TextSpan(text:s,style:TextStyle(color:color,fontSize:size,fontWeight:bold?FontWeight.w800:FontWeight.w600)),textDirection:TextDirection.ltr)..layout(maxWidth:120);tp.paint(c,Offset(x,y));}
  void person(Canvas c,double x,double floor,Color shirt,String role,{bool chef=false,bool happy=true,double wave=0}){
    c.save();c.translate(x,floor);
    // soft shadow and body
