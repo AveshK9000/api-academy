@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' show sin, pi;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -327,6 +328,7 @@ class _StoryLegend extends StatelessWidget {
 }
 class _RestaurantStoryPainter extends CustomPainter {
  final double t;const _RestaurantStoryPainter(this.t);
+ double mix(double a,double b,double v)=>a+(b-a)*v;
  static const ink=Color(0xFF29233A),cream=Color(0xFFFFE8C7),teal=Color(0xFF78DCCB),gold=Color(0xFFFFC66D),violet=Color(0xFFB9A3FF);
  final Paint p=Paint()..isAntiAlias=true;
  void fill(Canvas c,Color color){p..color=color..style=PaintingStyle.fill..strokeWidth=1;c.drawPath(Path(),p);}
@@ -379,20 +381,20 @@ class _RestaurantStoryPainter extends CustomPainter {
    // scene labels
    txt(canvas,'YOUR TABLE',24,125,9,teal,bold:true);txt(canvas,'KITCHEN',266,117,9,violet,bold:true);
    final phase=t*4;
-   final requestX=lerpDouble(75,280,((t*1.6)%1))!;
-   final returnX=lerpDouble(280,75,((t*1.6+.5)%1))!;
+   final requestX=mix(75,280,((t*1.6)%1));
+   final returnX=mix(280,75,((t*1.6+.5)%1));
    person(canvas,72,198,teal,'YOU',happy:true);
    person(canvas,181,198,gold,'API',happy:true,wave:sin(t*pi*2)*4);
    person(canvas,291,198,violet,'CHEF',chef:true,happy:true);
    // request card moves from customer via waiter to chef
    final outbound=(t*1.6)%1;
-   final ox=outbound<.5?lerpDouble(85,181,outbound*2)!:lerpDouble(181,285,(outbound-.5)*2)!;
+   final ox=outbound<.5?mix(85,181,outbound*2):mix(181,285,(outbound-.5)*2);
    final oy=outbound<.5?145-sin(outbound*pi*2)*13:145-sin((outbound-.5)*pi*2)*13;
    rr(canvas,Rect.fromCenter(center:Offset(ox,oy),width:28,height:19),5,cream);
    txt(canvas,'ORDER',ox-12,oy-4,6,ink,bold:true);
    // return plate travels back, visible in second half
    final ret=(t*1.6+.5)%1;
-   final rx=ret<.5?lerpDouble(285,181,ret*2)!:lerpDouble(181,85,(ret-.5)*2)!;
+   final rx=ret<.5?mix(285,181,ret*2):mix(181,85,(ret-.5)*2);
    if(ret>.18){circle(canvas,rx,132,12,Color(0xFFEFE7F8));circle(canvas,rx,132,7,Color(0xFFFFC66D));circle(canvas,rx-3,129,2,teal);circle(canvas,rx+3,135,2,Color(0xFFE98273));}
    // speech bubble changes with scene
    final msg=t<.25?'Can I get a snack?':t<.5?'I’ll take your order!':t<.75?'Chef, one snack!':'Order up! Yum!';
