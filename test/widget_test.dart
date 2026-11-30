@@ -1,0 +1,14 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:api_academy/main.dart';
+
+void main() {
+  testWidgets('shows API Academy home and learning paths', (tester) async {
+    await tester.pumpWidget(const ApiAcademyApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('API Academy'), findsWidgets);
+    expect(find.text('Your API journey'), findsOneWidget);
+    expect(find.text('Caveman'), findsOneWidget);
+    expect(find.text('Normal'), findsOneWidget);
+  });
+}
