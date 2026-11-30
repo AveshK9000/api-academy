@@ -494,9 +494,9 @@ class _LessonStoryPainter extends CustomPainter {
   rr(canvas,const Rect.fromLTWH(12,139,336,64),13,Color(0xFF342D48));
   circle(canvas,const Offset(43,128),23,Color(0xFFB97852));rr(canvas,const Rect.fromLTWH(19,147,48,43),14,teal);
   circle(canvas,const Offset(35,126),2.5,ink);circle(canvas,const Offset(51,126),2.5,ink);
-  p..color=ink..style=PaintingStyle.stroke..strokeWidth=2;canvas.drawArc(const Rect.fromLTWH(35,132,16,9),0,pi,p);p.style=PaintingStyle.fill;
+  p..color=ink..style=PaintingStyle.stroke..strokeWidth=2;canvas.drawArc(const Rect.fromLTWH(35,132,16,9),0,pi,false,p);p.style=PaintingStyle.fill;
   circle(canvas,const Offset(27,103),8,Color(0xFF49302A));circle(canvas,const Offset(39,98),11,Color(0xFF49302A));circle(canvas,const Offset(52,103),8,Color(0xFF49302A));
-  text(canvas,'BYTE',24,176,8,ink,bold:true);
+  text(canvas,'BYTE',const Offset(24,176),8,ink,bold:true);
   final labels=[story.a,story.b,story.c];final colors=[teal,gold,violet];final centers=[Offset(116,83),Offset(226,83),Offset(314,83)];
   for(int i=0;i<3;i++){
    final active=((t*3).floor()%3)==i;
@@ -506,7 +506,7 @@ class _LessonStoryPainter extends CustomPainter {
    if(i==0){rr(canvas,Rect.fromCenter(center:centers[i],width:27,height:22),5,cream);line(canvas,Offset(centers[i].dx-7,centers[i].dy-5),Offset(centers[i].dx+7,centers[i].dy-5),ink,2);line(canvas,Offset(centers[i].dx-7,centers[i].dy+2),Offset(centers[i].dx+5,centers[i].dy+2),ink,2);}
    if(i==1){circle(canvas,centers[i],13,cream);circle(canvas,centers[i],7,gold);circle(canvas,Offset(centers[i].dx+18,centers[i].dy-14),5,teal);}
    if(i==2){rr(canvas,Rect.fromCenter(center:centers[i],width:28,height:24),6,cream);circle(canvas,Offset(centers[i].dx-6,centers[i].dy-2),2,ink);circle(canvas,Offset(centers[i].dx+6,centers[i].dy-2),2,ink);line(canvas,Offset(centers[i].dx-6,centers[i].dy+6),Offset(centers[i].dx+6,centers[i].dy+6),ink,2);}
-   text(canvas,labels[i],centers[i].dx-(i==2?35:42),122,8,Colors.white,bold:true,max:84);
+   text(canvas,labels[i],Offset(centers[i].dx-(i==2?35:42),122),8,Colors.white,bold:true,max:84);
    if(i<2){line(canvas,Offset(centers[i].dx+45,83),Offset(centers[i+1].dx-45,83),Color(0xFF8B7AA8),3);circle(canvas,Offset(centers[i].dx+55,83),3,cream);}
   }
   final phase=(t*3)%3;final segment=phase.floor();final local=phase-segment;
