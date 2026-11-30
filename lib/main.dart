@@ -480,7 +480,7 @@ const Map<String,_LessonStory> _lessonStories={
  'api-qa-checklist':_LessonStory('CHECK INPUT','CHECK RULES','CHECK RESULT','Byte runs the final inspection','A QA checklist verifies behaviour, errors, security, and reliability before release.'),
 };
 class _LessonStoryPainter extends CustomPainter {
- final double t;final _LessonStory story;const _LessonStoryPainter(this.t,this.story);
+ final double t;final _LessonStory story;_LessonStoryPainter(this.t,this.story);
  static const ink=Color(0xFF29233A),cream=Color(0xFFFFE8C7),teal=Color(0xFF78DCCB),gold=Color(0xFFFFC66D),violet=Color(0xFFB9A3FF);
  final Paint p=Paint()..isAntiAlias=true;
  void rr(Canvas c,Rect r,double rad,Color color){p..color=color..style=PaintingStyle.fill;c.drawRRect(RRect.fromRectAndRadius(r,Radius.circular(rad)),p);}
