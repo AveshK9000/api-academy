@@ -30,8 +30,7 @@ jobs:
         run: flutter create --platforms=android --org com.apiacademy .
       - name: Generate offline lesson videos
         run: |
-          python -m pip install --upgrade pip pillow imageio-ffmpeg edge-tts
-          python tool/generate_offline_videos.py
+          python -m pip install --upgrade pip edge-tts
           python tool/generate_caveman_voice.py
       - name: Install dependencies
         run: flutter pub get
