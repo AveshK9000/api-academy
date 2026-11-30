@@ -425,7 +425,7 @@ class _AnimatedLessonSceneState extends State<AnimatedLessonScene> with SingleTi
   if(widget.lessonId=='api') return const RestaurantStoryAnimation();
   final story=_lessonStories[widget.lessonId]??const _LessonStory('INPUT','WORK','RESULT','A tiny idea becomes a useful answer','A tiny idea becomes a useful answer.');
   return Card(clipBehavior:Clip.antiAlias,child:Padding(padding:const EdgeInsets.fromLTRB(12,14,12,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-   Row(children:[const Icon(Icons.auto_awesome,color:Color(0xFFFFD166),size:17),const SizedBox(width:7),Expanded(child:Text('BYTE’S STORY • \${widget.title.toUpperCase()}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:10,letterSpacing:1,fontWeight:FontWeight.w900,color:Color(0xFFD0BCFF))))]),
+   Row(children:[const Icon(Icons.auto_awesome,color:Color(0xFFFFD166),size:17),const SizedBox(width:7),Expanded(child:Text('BYTE’S STORY • ${widget.title.toUpperCase()}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:10,letterSpacing:1,fontWeight:FontWeight.w900,color:Color(0xFFD0BCFF))))]),
    const SizedBox(height:4),Text(story.caption,style:const TextStyle(fontSize:13,color:Colors.white70)),
    const SizedBox(height:10),
    AnimatedBuilder(animation:_controller,builder:(context,_)=>CustomPaint(size:const Size(double.infinity,220),painter:_LessonStoryPainter(_controller.value,story))),
@@ -514,7 +514,7 @@ class _LessonStoryPainter extends CustomPainter {
   final y=83-sin(local*pi)*19;
   circle(canvas,Offset(x,y),13,Colors.white.withOpacity(.12));circle(canvas,Offset(x,y),7,cream);circle(canvas,Offset(x-2,y-2),2,teal);
   rr(canvas,const Rect.fromLTWH(86,157,252,22),10,Color(0xFF252135));
-  final stage=segment==0?'1  \${story.a}':segment==1?'2  \${story.b}':'3  \${story.c}';
+  final stage=segment==0?'1  ${story.a}':segment==1?'2  ${story.b}':'3  ${story.c}';
   text(canvas,stage,const Offset(101,163),9,Colors.white,bold:true,max:230);
   rr(canvas,Rect.fromLTWH(88,188,248*(t%1),4),2,teal);
   canvas.restore();
