@@ -6,7 +6,8 @@ void main() {
   testWidgets('shows API Academy home and learning paths', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const ApiAcademyApp());
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('API Academy'), findsWidgets);
     expect(find.text('Your API journey'), findsOneWidget);
