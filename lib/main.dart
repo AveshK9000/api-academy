@@ -115,7 +115,7 @@ class LessonPage extends StatefulWidget{
 }
 class _LessonPageState extends State<LessonPage>{
  late Mode mode=widget.mode;late bool completed=widget.completed,bookmarked=widget.bookmarked;String? selected;bool checked=false;
- @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),const SizedBox(height:4),if(mode==Mode.caveman && const ['api','client','methods','json','auth','testing'].contains(l.id)) ByteTeacher(lessonId:l.id),section('THE SIMPLE IDEA',l.simple,Icons.lightbulb_outline),ByteVisual(lessonId:l.id),section('WHY THIS MATTERS',l.why,Icons.flag_outlined),section('TRY IT',l.task,Icons.edit_note),ExpansionTile(title:const Text('Explore more'),subtitle:const Text('Technical explanation and code examples'),children:[Padding(padding:const EdgeInsets.all(12),child:Column(children:[section('UNDER THE HOOD',l.technical,Icons.school),code('JavaScript',l.js),code('Python',l.py)]))]),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Container(width:double.infinity,margin:const EdgeInsets.only(top:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:(selected==l.answer?Colors.green:Colors.deepOrange).withOpacity(.12),borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:48),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let Byte show you.',style:const TextStyle(fontWeight:FontWeight.bold)))]),const SizedBox(height:8),Text(selected==l.answer?l.explain:'You chose: $selected. The correct answer is: ${l.answer}. ${l.explain}'),if(selected!=l.answer)TextButton.icon(onPressed:()=>setState(() { selected=null; checked=false; }),icon:const Icon(Icons.refresh),label:const Text('Try again'))]))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
+ @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),const SizedBox(height:4),if(mode==Mode.caveman && const ['api','client','methods','json','auth','testing'].contains(l.id)) ByteTeacher(lessonId:l.id),section('THE SIMPLE IDEA',l.simple,Icons.lightbulb_outline),if(l.id=='api') const RestaurantStoryAnimation() else ByteVisual(lessonId:l.id),section('WHY THIS MATTERS',l.why,Icons.flag_outlined),section('TRY IT',l.task,Icons.edit_note),ExpansionTile(title:const Text('Explore more'),subtitle:const Text('Technical explanation and code examples'),children:[Padding(padding:const EdgeInsets.all(12),child:Column(children:[section('UNDER THE HOOD',l.technical,Icons.school),code('JavaScript',l.js),code('Python',l.py)]))]),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Container(width:double.infinity,margin:const EdgeInsets.only(top:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:(selected==l.answer?Colors.green:Colors.deepOrange).withOpacity(.12),borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:48),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let Byte show you.',style:const TextStyle(fontWeight:FontWeight.bold)))]),const SizedBox(height:8),Text(selected==l.answer?l.explain:'You chose: $selected. The correct answer is: ${l.answer}. ${l.explain}'),if(selected!=l.answer)TextButton.icon(onPressed:()=>setState(() { selected=null; checked=false; }),icon:const Icon(Icons.refresh),label:const Text('Try again'))]))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
 
  Widget helpPanel(Lesson l){
   final hint=switch(l.id){
@@ -289,6 +289,127 @@ class _BytePainter extends CustomPainter {
  }
  @override bool shouldRepaint(covariant _BytePainter old)=>old.mood!=mood;
 }
+
+
+class RestaurantStoryAnimation extends StatefulWidget {
+  const RestaurantStoryAnimation({super.key});
+  @override State<RestaurantStoryAnimation> createState()=>_RestaurantStoryAnimationState();
+}
+class _RestaurantStoryAnimationState extends State<RestaurantStoryAnimation> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller=AnimationController(vsync:this,duration:const Duration(seconds:12))..repeat();
+  @override void dispose(){_controller.dispose();super.dispose();}
+  @override Widget build(BuildContext context)=>Card(
+    clipBehavior:Clip.antiAlias,
+    child:Padding(padding:const EdgeInsets.fromLTRB(12,14,12,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      const Text('BYTE’S LITTLE RESTAURANT',style:TextStyle(fontSize:11,letterSpacing:1.2,fontWeight:FontWeight.w900,color:Color(0xFFD0BCFF))),
+      const SizedBox(height:4),
+      const Text('Watch your request travel to the kitchen',style:TextStyle(fontSize:13,color:Colors.white70)),
+      const SizedBox(height:10),
+      AnimatedBuilder(animation:_controller,builder:(context,_)=>CustomPaint(
+        size:const Size(double.infinity,250),
+        painter:_RestaurantStoryPainter(_controller.value),
+      )),
+      const SizedBox(height:10),
+      const Wrap(spacing:8,runSpacing:8,children:[
+        _StoryLegend(color:Color(0xFF78DCCB),label:'YOU • customer'),
+        _StoryLegend(color:Color(0xFFFFC66D),label:'API • waiter'),
+        _StoryLegend(color:Color(0xFFB9A3FF),label:'SERVER • chef'),
+      ]),
+      const SizedBox(height:8),
+      const Text('The waiter carries your order to the chef, then brings the answer back. That waiter is the API!',style:TextStyle(height:1.4,fontWeight:FontWeight.w600)),
+    ])),
+  );
+}
+class _StoryLegend extends StatelessWidget {
+ final Color color;final String label;
+ const _StoryLegend({required this.color,required this.label});
+ @override Widget build(BuildContext context)=>Row(mainAxisSize:MainAxisSize.min,children:[Container(width:8,height:8,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(label,style:const TextStyle(fontSize:10,color:Colors.white70))]);
+}
+class _RestaurantStoryPainter extends CustomPainter {
+ final double t;const _RestaurantStoryPainter(this.t);
+ static const ink=Color(0xFF29233A),cream=Color(0xFFFFE8C7),teal=Color(0xFF78DCCB),gold=Color(0xFFFFC66D),violet=Color(0xFFB9A3FF);
+ final Paint p=Paint()..isAntiAlias=true;
+ void fill(Canvas c,Color color){p..color=color..style=PaintingStyle.fill..strokeWidth=1;c.drawPath(Path(),p);}
+ void rr(Canvas c,Rect r,double radius,Color color){p..color=color..style=PaintingStyle.fill;c.drawRRect(RRect.fromRectAndRadius(r,Radius.circular(radius)),p);}
+ void circle(Canvas c,double x,double y,double r,Color color){p..color=color..style=PaintingStyle.fill;c.drawCircle(Offset(x,y),r,p);}
+ void line(Canvas c,Offset a,Offset b,Color color,double width){p..color=color..style=PaintingStyle.stroke..strokeWidth=width..strokeCap=StrokeCap.round;c.drawLine(a,b,p);p.style=PaintingStyle.fill;}
+ void txt(Canvas c,String s,double x,double y,double size,Color color,{bool bold=false}){final tp=TextPainter(text:TextSpan(text:s,style:TextStyle(color:color,fontSize:size,fontWeight:bold?FontWeight.w800:FontWeight.w600)),textDirection=TextDirection.ltr)..layout(maxWidth:120);tp.paint(c,Offset(x,y));}
+ void person(Canvas c,double x,double floor,Color shirt,String role,{bool chef=false,bool happy=true,double wave=0}){
+   c.save();c.translate(x,floor);
+   // soft shadow and body
+   circle(c,0,0,19,Colors.black.withOpacity(.12));
+   rr(c,Rect.fromLTWH(-17,-48,34,43),12,shirt);
+   rr(c,Rect.fromLTWH(-8,-48,16,24),5,cream.withOpacity(.8));
+   // arms
+   line(c,const Offset(-13,-40),Offset(-25,-23),shirt,7);
+   line(c,const Offset(13,-40),Offset(24+wave,-31-wave.abs()),shirt,7);
+   // legs and shoes
+   line(c,const Offset(-8,-8),const Offset(-10,0),ink,7);line(c,const Offset(8,-8),const Offset(10,0),ink,7);
+   rr(c,Rect.fromLTWH(-17,-3,13,6),3,ink);rr(c,Rect.fromLTWH(5,-3,13,6),3,ink);
+   // face
+   circle(c,0,-67,23,Color(0xFFB97852));circle(c,-21,-68,5,Color(0xFFB97852));circle(c,21,-68,5,Color(0xFFB97852));
+   // hair / hat
+   if(chef){rr(c,Rect.fromLTWH(-22,-99,44,14),7,cream);circle(c,-11,-101,10,cream);circle(c,0,-106,12,cream);circle(c,12,-101,10,cream);}
+   else {p..color=Color(0xFF49302A)..style=PaintingStyle.fill;c.drawArc(const Rect.fromLTWH(-22,-91,44,30),3.14,3.14,false,p);circle(c,-13,-88,7,Color(0xFF49302A));}
+   circle(c,-8,-69,2.2,ink);circle(c,8,-69,2.2,ink);
+   p..color=ink..style=PaintingStyle.stroke..strokeWidth=2;c.drawArc(Rect.fromLTWH(-7,-62,14,happy?9:4),0,3.14,false,p);p.style=PaintingStyle.fill;
+   // role accessory
+   if(role=='YOU'){circle(c,0,-37,5,Color(0xFFFFD166));}
+   if(role=='API'){rr(c,Rect.fromLTWH(-12,-52,24,12),4,cream);txt(c,'API',-8,-51,7,ink,bold:true);}
+   if(chef){rr(c,Rect.fromLTWH(-10,-43,20,13),4,Color(0xFF8C75C8));}
+   c.restore();
+ }
+ @override void paint(Canvas canvas,Size size){
+   final sx=size.width/360,sy=size.height/250;canvas.save();canvas.scale(sx,sy);
+   rr(canvas,const Rect.fromLTWH(0,0,360,250),18,Color(0xFF211E31));
+   // restaurant wall, window, kitchen pass
+   rr(canvas,const Rect.fromLTWH(8,8,344,226),16,Color(0xFF342D48));
+   rr(canvas,const Rect.fromLTWH(18,18,324,95),12,Color(0xFF443A59));
+   for(int i=0;i<5;i++)circle(canvas,34+i*14,30,2,Color(0xFFFFD166).withOpacity(.8));
+   rr(canvas,const Rect.fromLTWH(235,27,92,76),10,Color(0xFF272437));
+   rr(canvas,const Rect.fromLTWH(244,36,74,58),7,Color(0xFF51476A));
+   rr(canvas,const Rect.fromLTWH(252,49,58,9),4,Color(0xFF7C6A91));
+   rr(canvas,const Rect.fromLTWH(250,74,62,20),5,Color(0xFF68577D));
+   // floor
+   rr(canvas,const Rect.fromLTWH(18,151,324,72),12,Color(0xFF51445A));
+   line(canvas,const Offset(25,208),const Offset(335,208),Color(0xFF75627A),2);
+   // table and kitchen counter
+   rr(canvas,const Rect.fromLTWH(23,147,104,9),5,Color(0xFFB87954));rr(canvas,const Rect.fromLTWH(32,155,7,45),3,Color(0xFF80513F));rr(canvas,const Rect.fromLTWH(111,155,7,45),3,Color(0xFF80513F));
+   rr(canvas,const Rect.fromLTWH(249,139,79,13),5,Color(0xFFB87954));rr(canvas,const Rect.fromLTWH(257,151,7,47),3,Color(0xFF80513F));rr(canvas,const Rect.fromLTWH(314,151,7,47),3,Color(0xFF80513F));
+   // scene labels
+   txt(canvas,'YOUR TABLE',24,125,9,teal,bold:true);txt(canvas,'KITCHEN',266,117,9,violet,bold:true);
+   final phase=t*4;
+   final requestX=lerpDouble(75,280,((t*1.6)%1))!;
+   final returnX=lerpDouble(280,75,((t*1.6+.5)%1))!;
+   person(canvas,72,198,teal,'YOU',happy:true);
+   person(canvas,181,198,gold,'API',happy:true,wave:sin(t*pi*2)*4);
+   person(canvas,291,198,violet,'CHEF',chef:true,happy:true);
+   // request card moves from customer via waiter to chef
+   final outbound=(t*1.6)%1;
+   final ox=outbound<.5?lerpDouble(85,181,outbound*2)!:lerpDouble(181,285,(outbound-.5)*2)!;
+   final oy=outbound<.5?145-sin(outbound*pi*2)*13:145-sin((outbound-.5)*pi*2)*13;
+   rr(canvas,Rect.fromCenter(center:Offset(ox,oy),width:28,height:19),5,cream);
+   txt(canvas,'ORDER',ox-12,oy-4,6,ink,bold:true);
+   // return plate travels back, visible in second half
+   final ret=(t*1.6+.5)%1;
+   final rx=ret<.5?lerpDouble(285,181,ret*2)!:lerpDouble(181,85,(ret-.5)*2)!;
+   if(ret>.18){circle(canvas,rx,132,12,Color(0xFFEFE7F8));circle(canvas,rx,132,7,Color(0xFFFFC66D));circle(canvas,rx-3,129,2,teal);circle(canvas,rx+3,135,2,Color(0xFFE98273));}
+   // speech bubble changes with scene
+   final msg=t<.25?'Can I get a snack?':t<.5?'I’ll take your order!':t<.75?'Chef, one snack!':'Order up! Yum!';
+   rr(canvas,const Rect.fromLTWH(105,42,120,38),11,cream);
+   p..color=cream..style=PaintingStyle.fill;final tail=Path()..moveTo(164,80)..lineTo(174,89)..lineTo(181,80)..close();canvas.drawPath(tail,p);
+   txt(canvas,msg,115,54,10,ink,bold:true);
+   // tiny sparkle
+   final sparkle=sin(t*pi*8).abs();circle(canvas,220,30,2+sparkle*2,Color(0xFFFFD166));circle(canvas,140,104,1.5+sparkle,teal);
+   // bottom story step
+   final step=t<.25?'1  YOU ASK':t<.5?'2  WAITER CARRIES IT':t<.75?'3  CHEF PREPARES':'4  ANSWER RETURNS';
+   rr(canvas,const Rect.fromLTWH(72,211,216,17),8,Color(0xFF252135));
+   txt(canvas,step,116,214,8,Colors.white,bold:true);
+   canvas.restore();
+ }
+ @override bool shouldRepaint(covariant _RestaurantStoryPainter old)=>old.t!=t;
+}
+
 class ByteVisual extends StatelessWidget {
  final String lessonId; const ByteVisual({super.key,required this.lessonId});
  @override Widget build(BuildContext context){
