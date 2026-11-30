@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:lottie/lottie.dart';
 
 void main()=>runApp(const ApiAcademyApp());
 class ApiAcademyApp extends StatelessWidget{
@@ -116,7 +117,67 @@ class LessonPage extends StatefulWidget{
 }
 class _LessonPageState extends State<LessonPage>{
  late Mode mode=widget.mode;late bool completed=widget.completed,bookmarked=widget.bookmarked;String? selected;bool checked=false;
- @override Widget build(BuildContext c){final l=widget.lesson;return Scaffold(appBar:AppBar(title:const Text('Lesson'),actions:[IconButton(onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))]),body:ListView(padding:const EdgeInsets.all(18),children:[Text(l.title,style:const TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(l.subtitle,style:const TextStyle(color:Colors.white60)),const SizedBox(height:16),const SizedBox(height:4),if(mode==Mode.caveman && const ['api','client','methods','json','auth','testing'].contains(l.id)) ByteTeacher(lessonId:l.id),section('THE SIMPLE IDEA',l.simple,Icons.lightbulb_outline),AnimatedLessonScene(lessonId:l.id, title:l.title),section('WHY THIS MATTERS',l.why,Icons.flag_outlined),section('TRY IT',l.task,Icons.edit_note),ExpansionTile(title:const Text('Explore more'),subtitle:const Text('Technical explanation and code examples'),children:[Padding(padding:const EdgeInsets.all(12),child:Column(children:[section('UNDER THE HOOD',l.technical,Icons.school),code('JavaScript',l.js),code('Python',l.py)]))]),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUICK CHECK',style:TextStyle(color:Color(0xFFD0BCFF),fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16)),...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer')),if(checked)Container(width:double.infinity,margin:const EdgeInsets.only(top:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:(selected==l.answer?Colors.green:Colors.deepOrange).withOpacity(.12),borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:48),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let Byte show you.',style:const TextStyle(fontWeight:FontWeight.bold)))]),const SizedBox(height:8),Text(selected==l.answer?l.explain:'You chose: $selected. The correct answer is: ${l.answer}. ${l.explain}'),if(selected!=l.answer)TextButton.icon(onPressed:()=>setState(() { selected=null; checked=false; }),icon:const Icon(Icons.refresh),label:const Text('Try again'))]))]))),Card(child:ListTile(leading:const Icon(Icons.menu_book),title:Text(l.resource),subtitle:const Text('Open official learning resource'),trailing:const Icon(Icons.open_in_new),onTap:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication))),FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Completed — tap to undo':'Mark lesson complete')),const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),const SizedBox(width:10),Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson')))])]));}
+ @override Widget build(BuildContext c){
+  final l=widget.lesson;
+  return Scaffold(
+   appBar:AppBar(
+    title:const Text('Classroom',style:TextStyle(fontWeight:FontWeight.w800)),
+    actions:[IconButton(tooltip:bookmarked?'Remove bookmark':'Save lesson',onPressed:(){setState(()=>bookmarked=!bookmarked);widget.onBookmark();},icon:Icon(bookmarked?Icons.bookmark:Icons.bookmark_border))],
+   ),
+   body:SafeArea(child:ListView(
+    padding:const EdgeInsets.fromLTRB(16,8,16,24),
+    children:[
+     Row(children:[
+      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       Text(l.title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900)),
+       const SizedBox(height:3),
+       Text(l.subtitle,style:const TextStyle(color:Colors.white60)),
+      ])),
+      if(completed)const Icon(Icons.check_circle,color:Color(0xFF6BD6C4)),
+     ]),
+     const SizedBox(height:16),
+     _LessonAnimationStage(lesson:l),
+     const SizedBox(height:18),
+     Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Row(children:[const Icon(Icons.lightbulb_outline,color:Color(0xFFD0BCFF)),const SizedBox(width:8),const Text('THE BIG IDEA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:.8,color:Color(0xFFD0BCFF)))]),
+      const SizedBox(height:8),Text(l.simple,style:const TextStyle(height:1.55,fontSize:15)),
+     ]))),
+     const SizedBox(height:8),
+     Card(child:ExpansionTile(
+      leading:const Icon(Icons.code,color:Color(0xFFD0BCFF)),
+      title:const Text('Technical notes'),
+      subtitle:const Text('Optional details and code examples'),
+      children:[Padding(padding:const EdgeInsets.fromLTRB(16,0,16,16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       Text(l.technical,style:const TextStyle(height:1.5)),
+       const SizedBox(height:12),code('JavaScript',l.js),code('Python',l.py),
+       TextButton.icon(onPressed:()=>launchUrl(Uri.parse(l.url),mode:LaunchMode.externalApplication),icon:const Icon(Icons.open_in_new),label:Text(l.resource)),
+      ]))],
+     )),
+     const SizedBox(height:16),
+     Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Row(children:[const Icon(Icons.quiz_outlined,color:Color(0xFFD0BCFF)),const SizedBox(width:8),const Text('BYTE’S QUICK CHECK',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:.7,color:Color(0xFFD0BCFF)))]),
+      const SizedBox(height:10),Text(l.question,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:17)),
+      const SizedBox(height:8),
+      ...l.options.map((a)=>RadioListTile<String>(contentPadding:EdgeInsets.zero,dense:true,value:a,groupValue:selected,onChanged:checked?null:(v)=>setState(()=>selected=v),title:Text(a))),
+      SizedBox(width:double.infinity,child:FilledButton(onPressed:selected==null||checked?null:()=>setState(()=>checked=true),child:const Text('Check answer'))),
+      if(checked)Container(width:double.infinity,margin:const EdgeInsets.only(top:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:(selected==l.answer?Colors.green:Colors.deepOrange).withOpacity(.12),borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       Row(children:[ByteAvatar(mood:selected==l.answer?ByteMood.happy:ByteMood.thinking,size:44),const SizedBox(width:10),Expanded(child:Text(selected==l.answer?'You got it! High five!':'Good try! Let’s learn from it.',style:const TextStyle(fontWeight:FontWeight.bold)))]),
+       const SizedBox(height:8),Text(selected==l.answer?l.explain:'The correct answer is: ${l.answer}. ${l.explain}'),
+       if(selected!=l.answer)TextButton(onPressed:()=>setState((){selected=null;checked=false;}),child:const Text('Try again')),
+      ]),
+     ]))),
+     const SizedBox(height:16),
+     FilledButton.icon(onPressed:(){setState(()=>completed=!completed);widget.onDone();},icon:Icon(completed?Icons.check_circle:Icons.check),label:Text(completed?'Lesson completed':'Complete lesson')),
+     const SizedBox(height:10),
+     Row(children:[
+      Expanded(child:OutlinedButton.icon(onPressed:widget.previous==null?null:()=>widget.onOpen(widget.previous!),icon:const Icon(Icons.chevron_left),label:const Text('Previous'))),
+      const SizedBox(width:10),
+      Expanded(child:FilledButton.icon(onPressed:widget.next==null?null:(){if(!completed){setState(()=>completed=true);widget.onDone();}widget.onOpen(widget.next!);},icon:const Icon(Icons.arrow_forward),label:Text(widget.next==null?'Course complete':'Next lesson'))),
+     ]),
+    ],
+   )),
+  );
+ }
 
  Widget helpPanel(Lesson l){
   final hint=switch(l.id){
@@ -160,6 +221,40 @@ class _LessonPageState extends State<LessonPage>{
  }
 }
 
+
+class _LessonAnimationStage extends StatefulWidget{
+ final Lesson lesson;
+ const _LessonAnimationStage({required this.lesson});
+ @override State<_LessonAnimationStage> createState()=>_LessonAnimationStageState();
+}
+class _LessonAnimationStageState extends State<_LessonAnimationStage> with SingleTickerProviderStateMixin{
+ late final AnimationController _animation=AnimationController(vsync:this);
+ @override void dispose(){_animation.dispose();super.dispose();}
+ @override Widget build(BuildContext context){
+  final path='assets/animations/${widget.lesson.id}.json';
+  return Container(
+   decoration:BoxDecoration(color:const Color(0xFF201B31),borderRadius:BorderRadius.circular(24),border:Border.all(color:const Color(0xFF51436F))),
+   clipBehavior:Clip.antiAlias,
+   child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+    Padding(padding:const EdgeInsets.fromLTRB(16,14,16,8),child:Row(children:[
+     const Icon(Icons.auto_awesome,color:Color(0xFFFFD166),size:18),const SizedBox(width:8),
+     const Expanded(child:Text('BYTE’S CLASSROOM',style:TextStyle(fontSize:11,letterSpacing:1.1,fontWeight:FontWeight.w900,color:Color(0xFFD0BCFF)))),
+     const Text('ANIMATED LESSON',style:TextStyle(fontSize:9,letterSpacing:.7,color:Colors.white54)),
+    ])),
+    AspectRatio(aspectRatio:16/10,child:Stack(fit:StackFit.expand,children:[
+     Lottie.asset(path,controller:_animation,fit:BoxFit.contain,repeat:true,
+      errorBuilder:(context,error,stack)=>Padding(padding:const EdgeInsets.all(8),child:AnimatedLessonScene(lessonId:widget.lesson.id,title:widget.lesson.title))),
+     Positioned(left:12,bottom:12,child:DecoratedBox(decoration:BoxDecoration(color:Colors.black.withOpacity(.62),borderRadius:BorderRadius.circular(12)),child:Padding(padding:const EdgeInsets.symmetric(horizontal:11,vertical:7),child:Text(widget.lesson.simple,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:11,color:Colors.white,fontWeight:FontWeight.w600))))),
+    ])),
+    Padding(padding:const EdgeInsets.fromLTRB(16,10,16,15),child:Row(children:[
+     const ByteAvatar(mood:ByteMood.happy,size:38),const SizedBox(width:10),
+     Expanded(child:Text('Byte is teaching: ${widget.lesson.title}',style:const TextStyle(fontWeight:FontWeight.w700))),
+     const Icon(Icons.closed_caption,color:Color(0xFF78DCCB)),
+    ])),
+   ]),
+  );
+ }
+}
 
 class ByteTeacher extends StatefulWidget {
   final String lessonId;
