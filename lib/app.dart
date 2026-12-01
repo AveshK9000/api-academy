@@ -31,7 +31,7 @@ class AcademyStore extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     completed = (prefs.getStringList('v2.completed') ?? []).toSet();
     bookmarks = (prefs.getStringList('v2.bookmarks') ?? []).toSet();
-    mode = Mode.values.firstWhere((m) => m.name == prefs.getString('v2.mode'), orElse: () => Mode.caveman);
+    mode = Mode.caveman;
     loaded = true;
     notifyListeners();
   }
