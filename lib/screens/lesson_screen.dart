@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/course_data.dart';
 import '../widgets/byte_classroom.dart';
@@ -79,7 +80,7 @@ class _LessonScreenState extends State<LessonScreen> {
           onTap: () => launchUrl(Uri.parse(l.url), mode: LaunchMode.externalApplication),
         )),
         const SizedBox(height: 16),
-        FilledButton.icon(onPressed: () { if (!complete) widget.onComplete(); setState(() => complete = !complete); }, icon: Icon(complete ? Icons.check_circle : Icons.check), label: Text(complete ? 'Mark as not complete' : 'Complete lesson')),
+        FilledButton.icon(onPressed: () { widget.onComplete(); setState(() => complete = !complete); }, icon: Icon(complete ? Icons.check_circle : Icons.check), label: Text(complete ? 'Mark as not complete' : 'Complete lesson')),
         const SizedBox(height: 9),
         Row(children: [
           Expanded(child: OutlinedButton.icon(onPressed: widget.previous == null ? null : () => widget.onOpen(widget.previous!), icon: const Icon(Icons.chevron_left), label: const Text('Previous'))),
@@ -92,7 +93,7 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _label(String text) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(text, style: const TextStyle(fontSize: 10, letterSpacing: 1.3, fontWeight: FontWeight.w900, color: Color(0xFFBDAAFF))));
   Widget _codeCard(String language, String code) => Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Row(children: [Text(language.toUpperCase(), style: const TextStyle(fontSize: 10, color: Color(0xFFD0C0FF), fontWeight: FontWeight.w900)), const Spacer(), IconButton(visualDensity: VisualDensity.compact, onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Code sample selected — long press to copy from the text.'))), icon: const Icon(Icons.code, size: 17))]),
+    Row(children: [Text(language.toUpperCase(), style: const TextStyle(fontSize: 10, color: Color(0xFFD0C0FF), fontWeight: FontWeight.w900)), const Spacer(), IconButton(visualDensity: VisualDensity.compact, onPressed: () async { await Clipboard.setData(ClipboardData(text: code)); if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Code copied'))); }, icon: const Icon(Icons.copy, size: 17))]),
     SelectableText(code, style: const TextStyle(fontFamily: 'monospace', fontSize: 12, height: 1.5, color: Color(0xFFE0DBEF))),
   ])));
 }
