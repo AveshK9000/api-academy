@@ -40,7 +40,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
       if (!mounted) return;
       setState(() => _audioPosition = position);
       if (_audioDuration.inMilliseconds > 0) {
-        _controller.value = (position.inMilliseconds / _audioDuration.inMilliseconds).clamp(0.0, 1.0);
+        _controller.value = (position.inMilliseconds / _audioDuration.inMilliseconds).clamp(0.0, 1.0).toDouble();
       }
     });
     _audio.onPlayerComplete.listen((_) {
@@ -55,7 +55,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
 
   void _syncBeat() {
     if (widget.beats.isEmpty) return;
-    final next = (_controller.value * widget.beats.length).floor().clamp(0, widget.beats.length - 1);
+    final next = (_controller.value * widget.beats.length).floor().clamp(0, widget.beats.length - 1).toInt();
     if (next != _activeBeat && mounted) setState(() => _activeBeat = next);
   }
 
@@ -125,7 +125,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    final beat = widget.beats[_activeBeat.clamp(0, widget.beats.length - 1)];
+    final beat = widget.beats[_activeBeat.clamp(0, widget.beats.length - 1).toInt()];
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF171526),
