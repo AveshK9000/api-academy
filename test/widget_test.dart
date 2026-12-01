@@ -17,7 +17,8 @@ void main() {
   testWidgets('API story Lottie asset loads without a rendering exception', (tester) async {
     await tester.pumpWidget(const MaterialApp(
       home: Scaffold(
-        body: ByteStoryStage(
+        body: SingleChildScrollView(
+          child: ByteStoryStage(
           lessonId: 'api',
           title: 'What is an API?',
           beats: [
@@ -25,6 +26,7 @@ void main() {
             StoryBeat('KITCHEN', 'The kitchen prepares it', 'The server processes the request.'),
             StoryBeat('REPLY', 'The answer comes back', 'The response reaches the customer.'),
           ],
+          ),
         ),
       ),
     ));
