@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main, 'rebuild/api-academy-v2']
+    branches: [main, 'rebuild/api-academy-v2', 'redesign/animation-first']
   workflow_dispatch:
 
 permissions:
