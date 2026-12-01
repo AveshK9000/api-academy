@@ -63,11 +63,6 @@ class _AcademyShellState extends State<AcademyShell> {
   }
   Widget _sectionTitle(String s) => Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(s, style: const TextStyle(fontSize: 10, letterSpacing: 1.3, color: Color(0xFFBDAAFF), fontWeight: FontWeight.w900)));
   Widget _resumeCard() => Card(child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), leading: const CircleAvatar(backgroundColor: Color(0xFF342D50), child: Icon(Icons.play_arrow_rounded, color: Color(0xFFBDAAFF))), title: Text(nextLesson.title, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(nextLesson.subtitle, maxLines: 2), trailing: const Icon(Icons.chevron_right), onTap: () => open(nextLesson)));
-  Widget _modeCard(Mode value, String title, String desc, IconData icon) {
-    final active = store.mode == value;
-    return InkWell(borderRadius: BorderRadius.circular(18), onTap: () => store.setMode(value), child: Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: active ? const Color(0xFF332B4B) : const Color(0xFF1B1A27), borderRadius: BorderRadius.circular(18), border: Border.all(color: active ? const Color(0xFFBDAAFF) : Colors.white10)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Icon(icon, color: active ? const Color(0xFFD4C5FF) : Colors.white54), const SizedBox(height: 9), Text(title, style: const TextStyle(fontWeight: FontWeight.w800)), Text(desc, style: const TextStyle(fontSize: 11, color: Colors.white60)), if (active) const Padding(padding: EdgeInsets.only(top: 7), child: Text('SELECTED', style: TextStyle(fontSize: 9, color: Color(0xFFBDAAFF), fontWeight: FontWeight.bold)))])));
-  }
   Widget _unitCard(Unit u) {
     final done = u.lessons.where((l) => store.completed.contains(l.id)).length;
     return Card(child: ListTile(leading: CircleAvatar(backgroundColor: const Color(0xFF332D49), child: Icon(u.icon, color: const Color(0xFFD0C0FF))), title: Text(u.title, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(done.toString() + ' / ' + u.lessons.length.toString() + ' lessons'), trailing: const Icon(Icons.chevron_right), onTap: () => setState(() => tab = 1)));
