@@ -243,6 +243,7 @@ class _LessonAnimationStageState extends State<_LessonAnimationStage> with Singl
     ])),
     AspectRatio(aspectRatio:16/10,child:Stack(fit:StackFit.expand,children:[
      Lottie.asset(path,controller:_animation,fit:BoxFit.contain,repeat:true,
+      onLoaded:(composition){_animation.duration=composition.duration;_animation.repeat();},
       errorBuilder:(context,error,stack)=>Padding(padding:const EdgeInsets.all(8),child:AnimatedLessonScene(lessonId:widget.lesson.id,title:widget.lesson.title))),
      Positioned(left:12,bottom:12,child:DecoratedBox(decoration:BoxDecoration(color:Colors.black.withOpacity(.62),borderRadius:BorderRadius.circular(12)),child:Padding(padding:const EdgeInsets.symmetric(horizontal:11,vertical:7),child:Text(widget.lesson.simple,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:11,color:Colors.white,fontWeight:FontWeight.w600))))),
     ])),
