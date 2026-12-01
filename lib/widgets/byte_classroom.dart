@@ -73,10 +73,27 @@ class _ByteClassroomState extends State<ByteClassroom> with SingleTickerProvider
       final labels = [l.subtitle, l.task, l.explain];
       final icons = [Icons.person_rounded, Icons.swap_horiz_rounded, Icons.dns_rounded];
       return Padding(padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Row(children: List.generate(3, (i) => Expanded(child: AnimatedContainer(duration: const Duration(milliseconds: 250), margin: const EdgeInsets.symmetric(horizontal: 5), padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 5), decoration: BoxDecoration(color: i == step ? const Color(0xFF4A3D69) : const Color(0xFF2A263A), borderRadius: BorderRadius.circular(18), border: Border.all(color: i == step ? const Color(0xFFBDAAFF) : Colors.white10)), child: Column(children: [
-          Icon(icons[i], size: 29, color: i == step ? const Color(0xFFD9CCFF) : Colors.white54),
-          const SizedBox(height: 8), Text(['ASK', 'PROCESS', 'ANSWER'][i], style: const TextStyle(fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w900)),
-        ])))),
+        Row(
+          children: List.generate(3, (i) {
+            return Expanded(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                margin: const EdgeInsets.symmetric(horizontal: 5),
+                padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 5),
+                decoration: BoxDecoration(
+                  color: i == step ? const Color(0xFF4A3D69) : const Color(0xFF2A263A),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: i == step ? const Color(0xFFBDAAFF) : Colors.white10),
+                ),
+                child: Column(children: [
+                  Icon(icons[i], size: 29, color: i == step ? const Color(0xFFD9CCFF) : Colors.white54),
+                  const SizedBox(height: 8),
+                  Text(['ASK', 'PROCESS', 'ANSWER'][i], style: const TextStyle(fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w900)),
+                ]),
+              ),
+            );
+          }),
+        ),
         const SizedBox(height: 18),
         AnimatedSwitcher(duration: const Duration(milliseconds: 300), child: Text(labels[step], key: ValueKey(step), textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: Color(0xFFDBD1F5), fontWeight: FontWeight.w700))),
         const SizedBox(height: 12),
