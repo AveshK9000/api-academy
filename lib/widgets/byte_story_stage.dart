@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';\nimport 'package:audioplayers/audioplayers.dart';
 import 'package:lottie/lottie.dart';
 
 /// A scene-led lesson player. The Lottie composition is the visual source of
@@ -16,7 +16,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
   late final AnimationController _controller;
   bool _playing = true;
   int _activeBeat = 0;
-  Duration _lastTick = Duration.zero;
+  final AudioPlayer _audio = AudioPlayer();\n  Duration _audioDuration = Duration.zero;\n  Duration _audioPosition = Duration.zero;\n  bool _hasNarration = false;
 
   @override void initState() {
     super.initState();
@@ -40,7 +40,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
     }
   }
 
-  @override void dispose() { _controller.dispose(); super.dispose(); }
+  @override void dispose() { _controller.dispose(); _audio.dispose(); super.dispose(); }
 
   void _toggle() {
     setState(() {
@@ -86,7 +86,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
               repeat: false,
               onLoaded: (composition) {
                 if (_controller.duration != composition.duration) _controller.duration = composition.duration;
-                if (_playing && !_controller.isAnimating) _controller.repeat();
+                if (_playing && !_hasNarration && !_controller.isAnimating) _controller.repeat();
               },
               errorBuilder: (_, __, ___) => _FallbackScene(beat: beat, progress: _controller.value),
             ),
@@ -106,7 +106,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
             ),
             const SizedBox(height: 14),
             Row(children: [
-              IconButton.filledTonal(onPressed: _toggle, icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded)),
+              IconButton.filledTonal(onPressed: _toggle, icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded)),\n              if (_hasNarration) const Padding(padding: EdgeInsets.only(left: 5), child: Text('BYTE VOICE', style: TextStyle(fontSize: 9, letterSpacing: 1, color: Color(0xFFBDAAFF), fontWeight: FontWeight.w900))),
               const SizedBox(width: 10),
               Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(10), child: LinearProgressIndicator(value: (_activeBeat + 1) / widget.beats.length, minHeight: 5, backgroundColor: Colors.white12, color: const Color(0xFF8FE0D0)))),
               const SizedBox(width: 10),
