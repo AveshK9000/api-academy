@@ -73,7 +73,7 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
               Text('BYTE’S STORY', style: TextStyle(fontSize: 10, letterSpacing: 1.5, fontWeight: FontWeight.w900, color: Color(0xFFBDAAFF))),
               Text('Watch it happen', style: TextStyle(fontSize: 12, color: Colors.white70)),
             ])),
-            Text('${_activeBeat + 1} / ${widget.beats.length}', style: const TextStyle(color: Colors.white54, fontFeatures: [FontFeature.tabularFigures()])),
+            Text('${_activeBeat + 1} / ${widget.beats.length}', style: const TextStyle(color: Colors.white54)),
           ]),
         ),
         AspectRatio(
