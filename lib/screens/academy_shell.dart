@@ -55,8 +55,7 @@ class _AcademyShellState extends State<AcademyShell> {
           const SizedBox(height: 8), Text(store.completed.length.toString() + ' of ' + all.length.toString() + ' lessons complete', style: const TextStyle(fontSize: 12, color: Colors.white70)),
         ])),
       const SizedBox(height: 18), _sectionTitle('PICK UP WHERE YOU LEFT OFF'), _resumeCard(),
-      const SizedBox(height: 22), _sectionTitle('YOUR LEARNING STYLE'),
-      Row(children: [Expanded(child: _modeCard(Mode.caveman, 'Caveman', 'Simple words + stories', Icons.sentiment_satisfied_alt)), const SizedBox(width: 10), Expanded(child: _modeCard(Mode.normal, 'Normal', 'Technical explanations', Icons.terminal))]),
+      const SizedBox(height: 22),
       const SizedBox(height: 22), _sectionTitle('THE LEARNING PATH'), ...units.take(4).map(_unitCard),
       const SizedBox(height: 10), Card(child: ListTile(leading: const Icon(Icons.science, color: Color(0xFFBDAAFF)), title: const Text('Open the API Lab'), subtitle: const Text('Send a request and inspect a real response'), trailing: const Icon(Icons.arrow_forward), onTap: () => setState(() => tab = 2))),
     ]);
