@@ -40,6 +40,7 @@ class _LessonScreenState extends State<LessonScreen> {
         ByteStoryStage(
           lessonId: l.id,
           title: l.title,
+          narrationAsset: const {'api': 'voices/api.mp3', 'client': 'voices/client.mp3', 'methods': 'voices/methods.mp3', 'json': 'voices/json.mp3', 'auth': 'voices/auth.mp3', 'testing': 'voices/testing.mp3'}[l.id],
           beats: l.id == 'api' ? const [
             StoryBeat('THE CUSTOMER ARRIVES', 'A customer wants lunch', 'They do not know how the kitchen works. They just need a way to ask for food.'),
             StoryBeat('BYTE TAKES THE ORDER', 'Byte carries the request', 'The customer gives Byte an order. Byte turns it into a clear request the kitchen can understand.'),
