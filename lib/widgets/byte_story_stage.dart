@@ -166,6 +166,15 @@ class _ByteStoryStageState extends State<ByteStoryStage> with SingleTickerProvid
             child: Stack(
               fit: StackFit.expand,
               children: [
+                // Always paint a visible story scene underneath the vector animation.
+                // Some valid Lottie files can render transparent/empty on-device; this
+                // keeps Byte and the request hand-off visible instead of a blank stage.
+                AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, _) => CustomPaint(
+                    painter: _StoryFallbackPainter(progress: _controller.value),
+                  ),
+                ),
                 Lottie.asset(
                   'assets/animations/${widget.lessonId}.json',
                   controller: _controller,
