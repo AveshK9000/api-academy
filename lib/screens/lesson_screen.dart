@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/course_data.dart';
-import '../widgets/byte_classroom.dart';
+import '../widgets/byte_story_stage.dart';
 
 class LessonScreen extends StatefulWidget {
   final Lesson lesson;
@@ -37,7 +37,20 @@ class _LessonScreenState extends State<LessonScreen> {
           if (complete) const Icon(Icons.check_circle, color: Color(0xFF8BE0CE), size: 26),
         ]),
         const SizedBox(height: 16),
-        ByteClassroom(lesson: l, mode: widget.mode),
+        ByteStoryStage(
+          lessonId: l.id,
+          title: l.title,
+          beats: l.id == 'api' ? const [
+            StoryBeat('THE CUSTOMER ARRIVES', 'A customer wants lunch', 'They do not know how the kitchen works. They just need a way to ask for food.'),
+            StoryBeat('BYTE TAKES THE ORDER', 'Byte carries the request', 'The customer gives Byte an order. Byte turns it into a clear request the kitchen can understand.'),
+            StoryBeat('THE KITCHEN GETS TO WORK', 'The server handles the request', 'The kitchen checks the order, prepares the meal, and decides what result to send back.'),
+            StoryBeat('THE ANSWER RETURNS', 'The response reaches the customer', 'Byte brings the result back. That is the API: a defined way for two programs to talk.'),
+          ] : [
+            StoryBeat('THE PROBLEM', l.title, l.simple),
+            StoryBeat('BYTE EXPLAINS', 'What happens behind the scenes', l.technical),
+            StoryBeat('PUT IT TO WORK', 'Try it in a real system', l.task),
+          ],
+        ),
         const SizedBox(height: 18),
         _label('THE IDEA'),
         Card(child: Padding(padding: const EdgeInsets.all(17), child: Text(explanation, style: const TextStyle(fontSize: 15, height: 1.55)))),
